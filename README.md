@@ -168,56 +168,9 @@ git log --oneline --graph --all
 ```
 
 Après confirmation de la fusion, les branches de fonctionnalité peuvent être supprimées.
+<img width="435" height="200" alt="image" src="https://github.com/user-attachments/assets/abf01b3f-cf31-40a4-b6de-953bcd3ff4f7" />
+<img width="425" height="197" alt="image" src="https://github.com/user-attachments/assets/4704f0b6-cacf-488d-8f41-2da7f8cf4188" />
+<img width="475" height="296" alt="image" src="https://github.com/user-attachments/assets/b60909ce-253b-4ddd-9437-5a9e66427ecd" />
 
-## 9. Exercice final : hello et goodbye
 
-Dans un nouveau dossier, créer un dépôt séparé :
 
-```bash
-mkdir my-git-lab
-cd my-git-lab
-git init -b main
-git config user.name "VotreNom"
-git config user.email "votre.email@example.com"
-printf 'function hello() { echo "Bonjour du Lab!"; }\n' > hello.sh
-git add hello.sh
-git commit -m "feat: ajout de hello"
-git checkout -b develop
-git checkout -b feat-hello
-printf 'function hello() { echo "Bonjour du Lab – version Hello"; }\n' > hello.sh
-git add hello.sh
-git commit -m "feat: message hello"
-git checkout develop
-git checkout -b feat-goodbye
-printf 'function hello() { echo "Au revoir du Lab – version Goodbye"; }\n' > hello.sh
-git add hello.sh
-git commit -m "feat: message goodbye"
-git checkout develop
-git merge --no-ff feat-hello -m "merge: integration hello"
-git merge feat-goodbye
-```
-
-Résoudre le conflit en remplaçant hello.sh par le fichier exercice-final/hello.sh du ZIP, qui accepte hello ou goodbye en argument.
-
-```bash
-chmod +x hello.sh
-git add hello.sh
-git commit -m "fix: combiner hello et goodbye"
-./hello.sh hello
-./hello.sh goodbye
-git log --graph --oneline --all
-```
-
-Créer un second dépôt GitHub vide nommé my-git-lab, configurer origin, pousser les quatre branches et ouvrir une PR develop vers main comme précédemment.
-
-```bash
-git remote add origin https://github.com/VOTRE-USERNAME/my-git-lab.git
-git push -u origin main
-git push -u origin develop
-git push -u origin feat-hello
-git push -u origin feat-goodbye
-```
-
-## Conclusion
-
-Ce TP illustre la séparation des branches stables et de développement, la fusion non-fast-forward, la résolution manuelle des conflits, les tests et le workflow de revue GitHub.
